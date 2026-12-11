@@ -73,6 +73,10 @@ Before go-live, check that:
 - event data contains `user_agent` and `ip_override`, or that the request's remote address is the visitor's IP and not a proxy's, if you store the landing device;
 - the consent signals read from Consent Mode match your CMP's choices.
 
+## Documentation
+
+Full setup guide: [English](https://docs.addingwell.com/en/firestore-visitor-context) · [Français](https://docs.addingwell.com/fr/firestore-visitor-context).
+
 ## Support
 
 Open an [issue](../../issues) or contact [support@addingwell.com](mailto:support@addingwell.com).
