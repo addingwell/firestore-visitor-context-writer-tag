@@ -13,7 +13,7 @@ ___INFO___
   "id": "cvt_temp_public_id",
   "version": 1,
   "securityGroups": [],
-  "displayName": "Firestore Visitor Context Writer",
+  "displayName": "Firestore Visitor Context Writer by Addingwell",
   "brand": {
     "id": "brand_addingwell",
     "displayName": "Addingwell",
@@ -695,6 +695,7 @@ const logToConsole = require('logToConsole');
 const setCookie = require('setCookie');
 const getRemoteAddress = require('getRemoteAddress');
 const getAnonymizedIpAddress = require('getAnonymizedIpAddress');
+const encodeUriComponent = require('encodeUriComponent');
 
 const SLOT_IDS = {google_ads: ['gclid', 'gbraid', 'wbraid', 'dclid'], meta: ['fbclid']};
 const SLOTS = ['google_ads', 'meta'];
@@ -1109,7 +1110,7 @@ function planClientId(ctx, cidId, C, T) {
 // ---------- Firestore I/O ----------
 
 function batchGet(ids) {
-  const base = FIRESTORE_HOST + fsDatabasePath(settings.project, settings.database) + '/documents:batchGet';
+  const base = FIRESTORE_HOST + fsDatabasePath(encodeUriComponent(settings.project), settings.database) + '/documents:batchGet';
   const names = ids.map(function (id) { return fsDocName(settings.project, settings.database, settings.collection, id); });
   return fsRequest('POST', base, {documents: names}, settings.timeout).then(function (res) {
     if (!res.ok || !isArr(res.body)) return {error: res};
@@ -1128,7 +1129,7 @@ function batchGet(ids) {
 }
 
 function commit(writes) {
-  const url = FIRESTORE_HOST + fsDatabasePath(settings.project, settings.database) + '/documents:commit';
+  const url = FIRESTORE_HOST + fsDatabasePath(encodeUriComponent(settings.project), settings.database) + '/documents:commit';
   return fsRequest('POST', url, {writes: writes}, settings.timeout);
 }
 
